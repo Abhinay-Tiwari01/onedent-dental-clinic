@@ -1,7 +1,7 @@
 import React from 'react';
 import { Star } from 'lucide-react';
-import { REVIEWS, CLINIC_INFO } from '../../utils/constants';
 import Button from '../../components/common/Button/Button';
+import { REVIEWS } from '../../utils/constants';
 import { updatePageSEO } from '../../utils/seo';
 import { translations } from '../../utils/translations';
 import './Reviews.css';
@@ -40,7 +40,7 @@ const Reviews = () => {
         </div>
 
         <div className="text-center mt-5">
-          <a href={CLINIC_INFO.mapsUrl} target="_blank" rel="noopener noreferrer">
+          <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer">
             <Button variant="outline">{t.viewGoogle}</Button>
           </a>
         </div>

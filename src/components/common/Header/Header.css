@@ -88,6 +88,9 @@
   gap: 20px;
 }
 
+.lang-switcher-container { display: none; }
+.lang-switcher { display: none; }
+
 .header-cta-btn {
   display: inline-flex;
   align-items: center;
@@ -112,6 +115,7 @@
 
 @media (max-width: 992px) {
   .header-cta-btn { display: none; }
+  .lang-switcher { display: none; }
 
   .mobile-toggle { display: block; }
 

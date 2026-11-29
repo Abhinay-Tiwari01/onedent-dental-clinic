@@ -1,6 +1,5 @@
 import React from 'react';
-// import { LanguageProvider } from './context/LanguageContext';
-// Language context commented out - will implement later
+import { LanguageProvider } from './context/LanguageContext';
 import Header from './components/common/Header/Header';
 import Footer from './components/common/Footer/Footer';
 import ScrollToTop from './components/common/ScrollToTop/ScrollToTop';
@@ -10,13 +9,14 @@ import { useScrollToTop } from './hooks/useScroll';
 import { useServiceWorker } from './hooks/useServiceWorker';
 import './styles/global.css';
 import './components/common/WhatsAppFAB/WhatsAppFAB.css';
+// import './components/common/LanguageSwitcher/LanguageSwitcher.css';
 
 const App = () => {
   useScrollToTop();
   const { needRefresh, updateServiceWorker } = useServiceWorker();
 
   return (
-    // <LanguageProvider>
+    <LanguageProvider>
       <div className="app-layout">
         <Header />
         <main className="main-content">
@@ -33,7 +33,7 @@ const App = () => {
           </div>
         )}
       </div>
-    // </LanguageProvider>
+    </LanguageProvider>
   );
 };
 

@@ -34,7 +34,7 @@ export const translations = {
       reviewsSubtitle: "Real experiences from verified patients at OneDent Dental Clinic.",
       visitTitle: "Visit OneDent Dental Clinic Today",
       waBtn: "Book WhatsApp Appointment",
-      callBtn: "Call +91 93263 42157"
+      callBtn: "Call 09326342157"
     },
     about: {
       tag: "About OneDent",

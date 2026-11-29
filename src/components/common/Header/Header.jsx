@@ -3,25 +3,25 @@ import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, Calendar } from 'lucide-react';
 import { CLINIC_INFO } from '../../../utils/constants';
 import { generateWhatsAppLink } from '../../../utils/whatsapp';
-// import { useLanguage } from '../../../context/LanguageContext';
-// import { translations } from '../../../utils/translations';
-// import LanguageSwitcher from '../LanguageSwitcher/LanguageSwitcher';
+import { useLanguage } from '../../../context/LanguageContext';
+import { translations } from '../../../utils/translations';
+import LanguageSwitcher from '../LanguageSwitcher/LanguageSwitcher';
 import './Header.css';
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
-  // const { language } = useLanguage();
-  // const t = translations.en || translations[language];
+  const { language } = useLanguage();
+  const t = translations.en || translations[language];
 
   const navLinks = [
-    { name: 'Home', path: '/' },
-    { name: 'About', path: '/about' },
-    { name: 'Treatments', path: '/services' },
-    { name: 'Reviews', path: '/reviews' },
-    { name: 'Gallery', path: '/gallery' },
-    { name: 'Contact', path: '/contact' },
+    { name: (t && t.nav && t.nav.home) || 'Home', path: '/' },
+    { name: (t && t.nav && t.nav.about) || 'About', path: '/about' },
+    { name: (t && t.nav && t.nav.services) || 'Treatments', path: '/services' },
+    { name: (t && t.nav && t.nav.reviews) || 'Reviews', path: '/reviews' },
+    { name: (t && t.nav && t.nav.gallery) || 'Gallery', path: '/gallery' },
+    { name: (t && t.nav && t.nav.contact) || 'Contact', path: '/contact' },
   ];
 
   useEffect(() => {
@@ -36,7 +36,7 @@ const Header = () => {
     setIsOpen(false);
   }, [location]);
 
-  const ctaText = 'Book Appointment';
+  const ctaText = (t && t.cta) || 'Book Appointment';
 
   return (
     <header className={`header ${scrolled ? 'scrolled' : ''}`}>
@@ -77,8 +77,8 @@ const Header = () => {
         </nav>
 
         <div className="header-actions">
-          {/* Language Switcher commented out - will implement later */}
-          {/* <LanguageSwitcher /> */}
+          {/* LanguageSwitcher hidden via CSS - will implement later */}
+          <LanguageSwitcher />
           <a
             href={generateWhatsAppLink()}
             target="_blank"

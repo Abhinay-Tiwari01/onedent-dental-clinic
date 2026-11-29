@@ -5,9 +5,14 @@ export const generateWhatsAppLink = (customMessage = "") => {
     `Hello OneDent Dental Clinic, I would like to book a dental appointment. Please share the available appointment slots.`;
 
   const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-  const baseUrl = isMobile ? 'https://wa.me/' : 'https://web.whatsapp.com/send';
 
-  return `${baseUrl}${isMobile ? '' : '?phone='}${CLINIC_INFO.phoneRaw}${isMobile ? '?' : '&'}text=${encodeURIComponent(defaultText)}`;
+  if (isMobile) {
+    // Mobile: Open WhatsApp app directly via wa.me
+    return `https://wa.me/${CLINIC_INFO.phoneRaw}?text=${encodeURIComponent(defaultText)}`;
+  } else {
+    // Desktop: Open directly in existing WhatsApp Web session if logged in
+    return `https://web.whatsapp.com/send?phone=${CLINIC_INFO.phoneRaw}&text=${encodeURIComponent(defaultText)}`;
+  }
 };
 
 export const openWhatsAppAppointment = (formData) => {
@@ -21,8 +26,10 @@ export const openWhatsAppAppointment = (formData) => {
     `Please confirm slot availability. Thank you!`;
 
   const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-  const baseUrl = isMobile ? 'https://wa.me/' : 'https://web.whatsapp.com/send';
-  const url = `${baseUrl}${isMobile ? '' : '?phone='}${CLINIC_INFO.phoneRaw}${isMobile ? '?' : '&'}text=${encodeURIComponent(text)}`;
+
+  const url = isMobile
+    ? `https://wa.me/${CLINIC_INFO.phoneRaw}?text=${encodeURIComponent(text)}`
+    : `https://web.whatsapp.com/send?phone=${CLINIC_INFO.phoneRaw}&text=${encodeURIComponent(text)}`;
 
   window.open(url, '_blank');
 };

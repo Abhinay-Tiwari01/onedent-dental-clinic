@@ -10,9 +10,9 @@ export const CLINIC_INFO = {
     experience: "10+ Years Experience in Advanced Dentistry"
   },
   address: "Shop No. 1, B-14, Aparna CHS Ltd, Sector 7, Shanti Nagar, Mira Road East, Maharashtra 401107, India.",
-  phone: "+91 84518 59569",
-  phoneRaw: "918451859569",
-  whatsapp: "+91918451859569",
+  phone: "+91 93263 42157",
+  phoneRaw: "919326342157",
+  whatsapp: "+919326342157",
   googleRating: 5.0,
   reviewsCount: 17,
   mapsUrl: "https://maps.google.com/?q=OneDent+Dental+Clinic+Mira+Road",
