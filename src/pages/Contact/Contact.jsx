@@ -1,11 +1,106 @@
-import React, { useState } from 'react';
-import { MapPin, Phone, MessageCircle, Clock } from 'lucide-react';
+import React, { useState, useRef, useEffect } from 'react';
+import { MapPin, Phone, MessageCircle, Clock, ChevronDown } from 'lucide-react';
 import { CLINIC_INFO, SERVICES } from '../../utils/constants';
 import Button from '../../components/common/Button/Button';
 import { openWhatsAppAppointment } from '../../utils/whatsapp';
 import { updatePageSEO } from '../../utils/seo';
 import { translations } from '../../utils/translations';
 import './Contact.css';
+
+const TreatmentSelect = ({ value, options, onChange, label, className }) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const wrapperRef = useRef(null);
+  const selectedOption = options.find((o) => o.value === value);
+
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (wrapperRef.current && !wrapperRef.current.contains(event.target)) {
+        setIsOpen(false);
+      }
+    };
+    const handleEscape = (event) => {
+      if (event.key === 'Escape') {
+        setIsOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleEscape);
+    };
+  }, []);
+
+  const handleOptionClick = (optionValue) => {
+    onChange(optionValue);
+    setIsOpen(false);
+  };
+
+  const handleKeyDown = (event, optionValue, index) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      onChange(optionValue);
+      setIsOpen(false);
+    } else if (event.key === 'ArrowDown') {
+      event.preventDefault();
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault();
+    } else if (event.key === 'Escape') {
+      setIsOpen(false);
+    }
+  };
+
+  return (
+    <div className={`treatment-select ${className || ''}`} ref={wrapperRef}>
+      <div className="treatment-select-wrapper">
+        <label className="treatment-select-label">{label}</label>
+        <button
+          type="button"
+          className={`treatment-select-trigger ${isOpen ? 'open' : ''}`}
+          onClick={() => setIsOpen(!isOpen)}
+          aria-haspopup="listbox"
+          aria-expanded={isOpen}
+          aria-label={label}
+        >
+          <span className="treatment-select-value">{selectedOption?.label}</span>
+          <ChevronDown
+            size={16}
+            className={`treatment-select-chevron ${isOpen ? 'open' : ''}`}
+          />
+        </button>
+        {isOpen && (
+          <ul className="treatment-select-menu" role="listbox" aria-label={label}>
+            {options.map((option, index) => (
+              <li
+                key={option.value}
+                role="option"
+                aria-selected={value === option.value}
+                className={`treatment-select-option ${value === option.value ? 'active' : ''}`}
+                onClick={() => onChange(option.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    onChange(option.value);
+                    setIsOpen(false);
+                  } else if (e.key === 'ArrowDown') {
+                    e.preventDefault();
+                  } else if (e.key === 'ArrowUp') {
+                    e.preventDefault();
+                  } else if (e.key === 'Escape') {
+                    setIsOpen(false);
+                  }
+                }}
+                tabIndex={value === option.value ? 0 : -1}
+              >
+                {option.label}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </div>
+  );
+};
 
 const Contact = () => {
   const t = translations.en.contact;
@@ -14,22 +109,76 @@ const Contact = () => {
     name: '',
     phone: '',
     date: '',
-    time: '10:30 AM',
+    time: '',
+    ampm: 'AM',
     service: SERVICES[0].title,
     notes: ''
   });
+
+  const [ampmOpen, setAmpmOpen] = useState(false);
+  const ampmWrapperRef = useRef(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (ampmWrapperRef.current && !ampmWrapperRef.current.contains(event.target)) {
+        setAmpmOpen(false);
+      }
+    };
+    const handleEscape = (event) => {
+      if (event.key === 'Escape') {
+        setAmpmOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleEscape);
+    };
+  }, []);
 
   React.useEffect(() => {
     updatePageSEO({ title: 'Contact Us', description: 'Book an appointment at OneDent Dental Clinic Mira Road.' });
   }, []);
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    openWhatsAppAppointment(formData);
+  const handlePhoneChange = (e) => {
+    let value = e.target.value.replace(/\D/g, '');
+    if (value.length > 10) value = value.slice(0, 10);
+    setFormData(prev => ({ ...prev, phone: value }));
   };
 
+  const handleTimeInputChange = (e) => {
+    let value = e.target.value.replace(/[^0-9:]/g, '');
+
+    if (value.length === 2 && !value.includes(':')) {
+      value += ':';
+    }
+
+    if (value.length > 5) {
+      value = value.slice(0, 5);
+    }
+
+    setFormData(prev => ({ ...prev, time: value }));
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const timeValue = formData.time && formData.ampm
+      ? `${formData.time} ${formData.ampm}`
+      : formData.time || '';
+
+    const formattedData = {
+      ...formData,
+      phone: formData.phone ? `+91${formData.phone}` : '',
+      time: timeValue
+    };
+    openWhatsAppAppointment(formattedData);
+  };
+
+  const treatmentOptions = SERVICES.map(s => ({ value: s.title, label: s.title }));
+
   return (
-    <div className="contact-page ">
+    <div className="contact-page">
       <div className="container">
         <div className="text-center mb-5">
           <span className="section-tag">{t.tag}</span>
@@ -79,15 +228,28 @@ const Contact = () => {
                 onChange={(e) => setFormData({...formData, name: e.target.value})}
               />
             </div>
-            <div className="form-group">
+            <div className="form-group phone-field">
               <label>{t.phone}</label>
-              <input
-                type="tel"
-                required
-                placeholder="+91 98765 43210"
-                value={formData.phone}
-                onChange={(e) => setFormData({...formData, phone: e.target.value})}
-              />
+              <div className="phone-input-wrapper">
+                <span className="country-code">+91</span>
+                <input
+                  type="tel"
+                  required
+                  maxLength={10}
+                  placeholder="98765 43210"
+                  value={formData.phone}
+                  onChange={(e) => {
+                    let value = e.target.value.replace(/\D/g, '');
+                    if (value.length > 10) value = value.slice(0, 10);
+                    setFormData({...formData, phone: value});
+                  }}
+                  inputMode="numeric"
+                  pattern="[0-9]*"
+                />
+              </div>
+              {formData.phone && formData.phone.length < 10 && (
+                <span className="field-error">Enter 10-digit mobile number</span>
+              )}
             </div>
             <div className="form-row">
               <div className="form-group">
@@ -97,26 +259,69 @@ const Contact = () => {
                   required
                   value={formData.date}
                   onChange={(e) => setFormData({...formData, date: e.target.value})}
+                  min={new Date().toISOString().split('T')[0]}
                 />
               </div>
-              <div className="form-group">
+              <div className="form-group time-field">
                 <label>{t.time}</label>
-                <input
-                  type="text"
-                  placeholder="e.g. 6:00 PM"
-                  value={formData.time}
-                  onChange={(e) => setFormData({...formData, time: e.target.value})}
-                />
+                <div className="time-input-group">
+                  <input
+                    type="text"
+                    required
+                    placeholder="HH:MM"
+                    value={formData.time}
+                    onChange={handleTimeInputChange}
+                    maxLength={5}
+                    inputMode="numeric"
+                  />
+                  <div className="glass-select ampm-select-wrapper" ref={ampmWrapperRef}>
+                    <div className="glass-select-wrapper">
+                      <button
+                        type="button"
+                        className={`glass-select-trigger ${ampmOpen ? 'open' : ''}`}
+                        onClick={() => setAmpmOpen(!ampmOpen)}
+                        aria-haspopup="listbox"
+                        aria-expanded={ampmOpen}
+                        aria-label={t.time}
+                      >
+                        <span className="glass-select-value">{formData.ampm}</span>
+                        <ChevronDown
+                          size={16}
+                          className={`glass-select-chevron ${ampmOpen ? 'open' : ''}`}
+                        />
+                      </button>
+                      {ampmOpen && (
+                        <ul className="glass-select-menu" role="listbox" aria-label={t.time}>
+                          <li
+                            role="option"
+                            aria-selected={formData.ampm === 'AM'}
+                            className={`glass-select-option ${formData.ampm === 'AM' ? 'active' : ''}`}
+                            onClick={() => { setFormData(prev => ({ ...prev, ampm: 'AM' })); setAmpmOpen(false); }}
+                          >
+                            AM
+                          </li>
+                          <li
+                            role="option"
+                            aria-selected={formData.ampm === 'PM'}
+                            className={`glass-select-option ${formData.ampm === 'PM' ? 'active' : ''}`}
+                            onClick={() => { setFormData(prev => ({ ...prev, ampm: 'PM' })); setAmpmOpen(false); }}
+                          >
+                            PM
+                          </li>
+                        </ul>
+                      )}
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
             <div className="form-group">
-              <label>{t.treatment}</label>
-              <select
+              <TreatmentSelect
                 value={formData.service}
-                onChange={(e) => setFormData({...formData, service: e.target.value})}
-              >
-                {SERVICES.map(s => <option key={s.id} value={s.title}>{s.title}</option>)}
-              </select>
+                options={treatmentOptions}
+                onChange={(value) => setFormData(prev => ({ ...prev, service: value }))}
+                label={t.treatment}
+              />
             </div>
             <div className="form-group">
               <label>{t.notes}</label>

@@ -62,44 +62,344 @@
   box-shadow: 0 4px 12px rgba(0, 166, 200, 0.3);
 }
 
-.filter-select {
-  padding: 10px 16px;
-  border-radius: var(--radius-md);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+/* Glass Select Dropdown - Fixed */
+.glass-select {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 180px;
+}
+
+.glass-select-label {
+  font-weight: 600;
   color: var(--primary);
+  font-size: clamp(0.85rem, 1.4vw, 0.9rem);
+  margin-bottom: 2px;
+}
+
+.glass-select-wrapper {
+  position: relative;
+  z-index: 10;
+}
+
+.glass-select-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-width: 180px;
+  padding: 12px 16px;
+  padding-right: 40px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  color: #1B3A57;
   font-weight: 600;
   font-size: clamp(0.85rem, 1.4vw, 0.9rem);
   cursor: pointer;
-  min-width: 180px;
-  transition: var(--transition);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 28px rgba(27, 58, 87, 0.12);
+  appearance: none;
 }
 
-.filter-select:hover {
-  background: rgba(255, 255, 255, 0.9);
+.glass-select-trigger:hover {
   border-color: rgba(0, 166, 200, 0.5);
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+  box-shadow:
+    0 12px 32px rgba(27, 58, 87, 0.15),
+    0 0 0 1px rgba(255, 255, 255, 0.3) inset;
 }
 
-.filter-select:focus {
+.glass-select-trigger:focus-visible {
   outline: none;
-  border-color: var(--secondary);
-  box-shadow: 0 0 0 3px rgba(0, 166, 200, 0.2), 0 6px 24px rgba(0, 0, 0, 0.08);
+  border-color: #00A6C8;
+  box-shadow:
+    0 0 0 3px rgba(0, 166, 200, 0.18),
+    0 8px 28px rgba(27, 58, 87, 0.12);
 }
 
-.reviews-full-list {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
-  max-width: 100%;
+.glass-select-value {
+  flex: 1;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
+.glass-select-chevron {
+  flex-shrink: 0;
+  color: var(--primary);
+  transition: transform 0.2s ease;
+}
+
+.glass-select-chevron.open {
+  transform: rotate(180deg);
+}
+
+.glass-select-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: 4px;
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 16px;
+  box-shadow: 0 8px 28px rgba(27, 58, 87, 0.12);
+  z-index: 1000;
+  overflow: hidden;
+  animation: glassFadeIn 0.2s ease-out;
+  padding: 8px;
+  min-width: 100%;
+}
+
+@keyframes glassFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.glass-select-option {
+  height: 44px;
+  padding: 0 12px;
+  color: #1B3A57;
+  font-weight: 500;
+  font-size: clamp(0.85rem, 1.4vw, 0.9rem);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  margin: 4px 0;
+}
+
+.glass-select-option:hover {
+  background: rgba(0, 166, 200, 0.12);
+}
+
+.glass-select-option.active {
+  background: rgba(0, 166, 200, 0.2);
+  color: #00A6C8;
+  font-weight: 600;
+}
+
+.glass-select-option:focus-visible {
+  outline: none;
+  background: rgba(0, 166, 200, 0.12);
+}
+
+/* Open state on trigger */
+.glass-select-trigger.open {
+  border-color: #00A6C8;
+  box-shadow:
+    0 0 0 3px rgba(0, 166, 200, 0.18),
+    0 8px 28px rgba(27, 58, 87, 0.12);
+}
+
+/* Chevron icon - single, rotates when open */
+.glass-select-trigger .glass-select-chevron {
+  flex-shrink: 0;
+  color: var(--primary);
+  transition: transform 0.2s ease;
+  margin-left: 8px;
+}
+
+.glass-select-chevron.open {
+  transform: rotate(180deg);
+}
+
+/* Menu positioning - opens upward if not enough space below */
+.glass-select-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: 4px;
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 16px;
+  box-shadow: 0 8px 28px rgba(27, 58, 87, 0.12);
+  z-index: 1000;
+  overflow: hidden;
+  animation: glassFadeIn 0.2s ease-out;
+  padding: 8px;
+  min-width: 100%;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.glass-select-menu::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: 16px;
+  border: 6px solid transparent;
+  border-bottom-color: rgba(255, 255, 255, 0.55);
+}
+
+@keyframes glassFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.glass-select-option {
+  height: 44px;
+  padding: 0 12px;
+  color: #1B3A57;
+  font-weight: 500;
+  font-size: clamp(0.85rem, 1.4vw, 0.9rem);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  margin: 4px 0;
+}
+
+.glass-select-option:hover {
+  background: rgba(0, 166, 200, 0.12);
+}
+
+.glass-select-option.active {
+  background: rgba(0, 166, 200, 0.2);
+  color: #00A6C8;
+  font-weight: 600;
+}
+
+.glass-select-option:focus-visible {
+  outline: none;
+  background: rgba(0, 166, 200, 0.12);
+}
+
+/* Open state on trigger */
+.glass-select-trigger.open {
+  border-color: #00A6C8;
+  box-shadow:
+    0 0 0 3px rgba(0, 166, 200, 0.18),
+    0 8px 28px rgba(27, 58, 87, 0.12);
+}
+
+/* Chevron icon - single, rotates when open */
+.glass-select-trigger .glass-select-chevron {
+  flex-shrink: 0;
+  color: var(--primary);
+  transition: transform 0.2s ease;
+  margin-left: 8px;
+}
+
+.glass-select-chevron.open {
+  transform: rotate(180deg);
+}
+
+/* Menu positioning - opens upward if not enough space below */
+.glass-select-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: 4px;
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 16px;
+  box-shadow: 0 8px 28px rgba(27, 58, 87, 0.12);
+  z-index: 1000;
+  overflow: hidden;
+  animation: glassFadeIn 0.2s ease-out;
+  padding: 8px;
+  min-width: 100%;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+@keyframes glassFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.glass-select-option {
+  height: 44px;
+  padding: 0 12px;
+  color: #1B3A57;
+  font-weight: 500;
+  font-size: clamp(0.85rem, 1.4vw, 0.9rem);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  margin: 4px 0;
+}
+
+.glass-select-option:hover {
+  background: rgba(0, 166, 200, 0.12);
+}
+
+.glass-select-option.active {
+  background: rgba(0, 166, 200, 0.2);
+  color: #00A6C8;
+  font-weight: 600;
+}
+
+.glass-select-option:focus-visible {
+  outline: none;
+  background: rgba(0, 166, 200, 0.12);
+}
+
+/* Open state on trigger */
+.glass-select-trigger.open {
+  border-color: #00A6C8;
+  box-shadow:
+    0 0 0 3px rgba(0, 166, 200, 0.18),
+    0 8px 28px rgba(27, 58, 87, 0.12);
+}
+
+/* Chevron icon - single, rotates when open */
+.glass-select-trigger .glass-select-chevron {
+  flex-shrink: 0;
+  color: var(--primary);
+  transition: transform 0.2s ease;
+  margin-left: 8px;
+}
+
+.glass-select-chevron.open {
+  transform: rotate(180deg);
+}
+
+/* Mobile responsive */
 @media (max-width: 768px) {
-  .reviews-full-list {
-    grid-template-columns: 1fr;
+  .glass-select-trigger {
+    width: 100%;
+    min-height: 48px;
+  }
+
+  .glass-select-menu {
+    left: 0;
+    right: 0;
   }
 
   .filter-bar {
@@ -109,147 +409,5 @@
 
   .filter-group {
     width: 100%;
-  }
-
-  .filter-chips {
-    justify-content: center;
-  }
-}
-
-.review-card {
-  background: white;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border-light);
-  box-shadow: var(--shadow-sm);
-  transition: var(--transition);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
-}
-
-.review-card:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--shadow-xl);
-  border-color: var(--secondary);
-}
-
-.review-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  padding: 24px 24px 12px;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-.reviewer-info {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.reviewer-info strong {
-  font-size: clamp(1rem, 1.6vw, 1.1rem);
-  color: var(--primary);
-  font-weight: 700;
-}
-
-.star-row {
-  display: flex;
-  gap: 3px;
-  flex-shrink: 0;
-}
-
-.review-text {
-  padding: 0 24px 16px;
-  color: var(--text-muted);
-  line-height: 1.7;
-  font-size: clamp(0.9rem, 1.4vw, 0.95rem);
-  margin: 0;
-  font-style: italic;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  transition: all 0.3s ease;
-}
-
-.review-card.expanded .review-text {
-  -webkit-line-clamp: unset;
-  overflow: visible;
-}
-
-.expand-toggle {
-  background: none;
-  border: none;
-  color: var(--secondary);
-  font-weight: 600;
-  font-size: 0.85rem;
-  cursor: pointer;
-  padding: 8px 0;
-  margin: 8px 24px 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  transition: var(--transition);
-}
-
-.expand-toggle:hover {
-  color: #0088a9;
-  gap: 8px;
-}
-
-.review-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 16px 24px 20px;
-  border-top: 1px solid var(--border-light);
-  background: var(--background);
-  margin-top: auto;
-}
-
-.review-date {
-  font-size: clamp(0.75rem, 1.2vw, 0.8rem);
-  color: #90A4AE;
-  font-weight: 500;
-}
-
-.review-author {
-  font-weight: 600;
-  color: var(--primary);
-  font-size: clamp(0.85rem, 1.4vw, 0.9rem);
-}
-
-.review-card.expanded .review-text {
-  -webkit-line-clamp: unset;
-  overflow: visible;
-}
-
-.expand-toggle {
-  background: none;
-  border: none;
-  color: var(--secondary);
-  font-weight: 600;
-  font-size: 0.85rem;
-  cursor: pointer;
-  padding: 8px 0;
-  margin: 8px 24px 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  transition: var(--transition);
-}
-
-.expand-toggle:hover {
-  color: #0088a9;
-  gap: 8px;
-}
-
-@media (max-width: 768px) {
-  .review-header {
-    flex-direction: column;
-    align-items: flex-start;
   }
 }
