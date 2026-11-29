@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Shield, Award, Heart, CheckCircle2, Star, Calendar, ArrowRight, MapPin } from 'lucide-react';
+import { Shield, Award, Heart, CheckCircle2, Star, Calendar, ArrowRight, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Button from '../../components/common/Button/Button';
 import { CLINIC_INFO, SERVICES, REVIEWS } from '../../utils/constants';
@@ -36,7 +36,7 @@ const Home = () => {
               <Star size={14} fill="#00A6C8" color="#00A6C8" />
               <span>{t.ratingBadge}</span>
             </div>
-            <h1 className="hero-title">{t.heroTitle}</h1>
+            <h1 className="hero-title">OneDent Dental Clinic - Gentle, Modern Dental Care in Mira Road East</h1>
             <p className="hero-desc">
               {t.heroDesc} <strong>{CLINIC_INFO.doctor.name}</strong> ({CLINIC_INFO.doctor.degrees}).
             </p>
@@ -74,7 +74,7 @@ const Home = () => {
       </section>
 
       {/* Doctor Highlight Section */}
-      <section className="section-padding doctor-section">
+      <section className=" doctor-section">
         <div className="container doctor-grid">
           <div className="doc-image-frame">
             <img src={CLINIC_IMAGES.doctor} alt={CLINIC_INFO.doctor.name} />
@@ -113,7 +113,7 @@ const Home = () => {
       </section>
 
       {/* Featured Treatments */}
-      <section className="section-padding services-preview">
+      <section className=" services-preview">
         <div className="container">
           <div className="text-center mb-5">
             <span className="section-tag">{t.servicesTag}</span>
@@ -144,7 +144,7 @@ const Home = () => {
       </section>
 
       {/* Testimonials */}
-      <section className="section-padding reviews-section">
+      <section className="reviews-section">
         <div className="container">
           <div className="text-center mb-5">
             <span className="section-tag">{t.reviewsTag}</span>
@@ -154,41 +154,61 @@ const Home = () => {
 
           <div className="reviews-grid">
             {REVIEWS.map((r) => (
-              <div key={r.id} className="review-card">
-                <div className="stars">
-                  {[...Array(r.rating)].map((_, i) => (
-                    <Star key={i} size={16} fill="#00A6C8" color="#00A6C8" />
-                  ))}
+              <Link
+                to="/reviews"
+                className="review-card-link"
+                key={r.id}
+                aria-label={`Read full review by ${r.name}`}
+              >
+                <div className="review-card">
+                  <div className="review-header">
+                    <div className="reviewer-info">
+                      <strong>{r.name}</strong>
+                      <div className="star-row">
+                        {[...Array(r.rating)].map((_, i) => (
+                          <Star key={i} size={14} fill="#00A6C8" color="#00A6C8" />
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                  <p className="review-text">"{r.comment}"</p>
+                  <div className="review-footer">
+                    <span className="review-author">{r.name}</span>
+                    <span className="review-date">{r.date}</span>
+                  </div>
                 </div>
-                <p className="comment">" {r.comment} "</p>
-                <div className="reviewer">
-                  <strong>{r.name}</strong>
-                  <span>{r.date}</span>
-                </div>
-              </div>
+              </Link>
             ))}
           </div>
+        </div>
+        <div className="text-center mt-5">
+          <Link to="/reviews" className="view-all-reviews-btn">
+            <Button variant="outline" size="large" icon={ArrowRight}>
+              View All Reviews
+            </Button>
+          </Link>
         </div>
       </section>
 
       {/* Map & CTA */}
-      <section className="section-padding cta-location">
+      <section className="cta-location">
         <div className="container cta-box">
           <div className="cta-info">
             <h2>{t.visitTitle}</h2>
-            <p>
-              <MapPin size={18} /> {CLINIC_INFO.address}
-            </p>
+            <div className="cta-address">
+              <MapPin size={20} />
+              <span>{CLINIC_INFO.address}</span>
+            </div>
             <div className="cta-buttons">
               <a
                 href={generateWhatsAppLink()}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <Button size="large">{t.waBtn}</Button>
+                <Button variant="primary" size="large" icon={MessageCircle}>{t.waBtn}</Button>
               </a>
               <a href={`tel:${CLINIC_INFO.phone}`}>
-                <Button variant="outline" size="large">
+                <Button variant="secondary" size="large" icon={Phone}>
                   {t.callBtn}
                 </Button>
               </a>

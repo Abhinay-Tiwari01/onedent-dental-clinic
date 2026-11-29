@@ -20,7 +20,7 @@ const ScrollToTop = () => {
   if (!visible) return null;
 
   return (
-    <button className="scroll-top-btn" onClick={scrollToTop} aria-label="Scroll to top">
+    <button className="scroll-top-btn visible" onClick={scrollToTop} aria-label="Scroll to top">
       <ArrowUp size={20} />
     </button>
   );

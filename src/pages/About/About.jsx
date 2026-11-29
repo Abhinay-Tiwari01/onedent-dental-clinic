@@ -13,11 +13,11 @@ const About = () => {
   }, []);
 
   return (
-    <div className="about-page section-padding">
+    <div className="about-page ">
       <div className="container">
         <div className="about-header text-center mb-5">
           <span className="section-tag">{t.tag}</span>
-          <h1 className="section-title">{t.title}</h1>
+          <h1 className="section-title">About OneDent Dental Clinic - Dr. Siddhi Nandgaonkar Patekar</h1>
           <p className="section-subtitle">{t.subtitle}</p>
         </div>
 

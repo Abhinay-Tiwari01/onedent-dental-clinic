@@ -21,11 +21,11 @@ const Gallery = () => {
   ];
 
   return (
-    <div className="gallery-page section-padding">
+    <div className="gallery-page ">
       <div className="container">
         <div className="text-center mb-5">
           <span className="section-tag">{t.tag}</span>
-          <h1 className="section-title">{t.title}</h1>
+          <h1 className="section-title">OneDent Dental Clinic Gallery - Modern Dental Clinic Tour Mira Road</h1>
           <p className="section-subtitle">{t.subtitle}</p>
         </div>
 

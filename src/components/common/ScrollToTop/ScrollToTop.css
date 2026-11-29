@@ -1,6 +1,6 @@
 .scroll-top-btn {
   position: fixed;
-  bottom: 24px;
+  bottom: 90px;
   right: 24px;
   width: 44px;
   height: 44px;
@@ -10,12 +10,43 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: var(--shadow-md);
+  box-shadow: 0 4px 16px rgba(27, 58, 87, 0.25);
   z-index: 900;
-  transition: var(--transition);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.scroll-top-btn.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
 }
 
 .scroll-top-btn:hover {
   background-color: var(--secondary);
   transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 166, 200, 0.35);
+}
+
+.scroll-top-btn:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+  .scroll-top-btn {
+    bottom: 90px;
+    right: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .scroll-top-btn {
+    bottom: 90px;
+    right: 12px;
+    width: 40px;
+    height: 40px;
+  }
 }

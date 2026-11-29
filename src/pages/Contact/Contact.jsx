@@ -29,11 +29,11 @@ const Contact = () => {
   };
 
   return (
-    <div className="contact-page section-padding">
+    <div className="contact-page ">
       <div className="container">
         <div className="text-center mb-5">
           <span className="section-tag">{t.tag}</span>
-          <h1 className="section-title">{t.title}</h1>
+          <h1 className="section-title">Contact OneDent Dental Clinic - Book Appointment Mira Road East</h1>
           <p className="section-subtitle">{t.subtitle}</p>
         </div>
 
