@@ -1,0 +1,8 @@
+.notfound-page {
+  padding: 120px 0;
+}
+.notfound-code {
+  font-size: 6rem;
+  font-weight: 800;
+  color: var(--secondary);
+}

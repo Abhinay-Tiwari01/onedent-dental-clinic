@@ -1,0 +1,63 @@
+.lang-switcher-container {
+  position: relative;
+  margin-left: 10px;
+}
+
+.lang-toggle-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(10px);
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+
+.lang-toggle-btn:hover {
+  background: var(--white);
+  box-shadow: var(--shadow-md);
+}
+
+.lang-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 8px;
+  background: var(--white);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 8px 0;
+  list-style: none;
+  box-shadow: var(--shadow-lg);
+  min-width: 140px;
+  z-index: 1000;
+}
+
+.lang-dropdown li {
+  margin: 0;
+}
+
+.lang-dropdown li button {
+  width: 100%;
+  padding: 10px 16px;
+  text-align: left;
+  background: none;
+  border: none;
+  color: var(--primary);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.lang-dropdown li button:hover {
+  background: rgba(0, 166, 200, 0.1);
+}

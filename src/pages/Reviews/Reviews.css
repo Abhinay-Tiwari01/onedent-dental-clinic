@@ -1,0 +1,55 @@
+.review-filter {
+  padding: 10px 20px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--secondary);
+  color: var(--primary);
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  background: white;
+  margin-bottom: 20px;
+}
+
+.reviews-full-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.review-box {
+  background: white;
+  padding: 28px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-sm);
+}
+
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.review-header strong {
+  font-size: 1.1rem;
+  color: var(--primary);
+}
+
+.star-row {
+  display: flex;
+  gap: 2px;
+}
+
+.review-text {
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.review-date {
+  font-size: 0.8rem;
+  color: #90A4AE;
+}

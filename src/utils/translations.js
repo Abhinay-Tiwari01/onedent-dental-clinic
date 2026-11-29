@@ -1,0 +1,91 @@
+export const translations = {
+  en: {
+    nav: { home: "Home", about: "About", services: "Treatments", reviews: "Reviews", gallery: "Gallery", contact: "Contact" },
+    cta: "Book Appointment",
+    callUs: "Call",
+    home: {
+      ratingBadge: "5.0 Rated Dental Clinic on Google",
+      heroTitle: "A Healthy Smile Begins with the Right Care.",
+      heroDesc: "Experience gentle, patient-centered dentistry in a pristine, modern environment. Led by",
+      exploreBtn: "Explore Treatments",
+      trust1: "Precision Hygiene",
+      trust2: "Modern Technology",
+      trust3: "Gentle Diagnostics",
+      docTag: "Lead Dental Specialist",
+      meetDoc: "Meet Dr. Siddhi Nandgaonkar Patekar",
+      academicStand: "Academic & Professional Standing",
+      academicDesc: "Dr. Siddhi completed her Master of Dental Surgery (MDS) from the prestigious Nair Hospital Dental College, Mumbai. She served as an Assistant Professor at Grant Medical College & Sir JJ Group of Hospitals, training young dental surgeons.",
+      clinicalExp: "Clinical Expertise",
+      exp1: "Endodontics (Root Canals)",
+      exp2: "Restorative Dentistry",
+      exp3: "Pediatric Care",
+      exp4: "Cosmetic Tooth Smile Makeover",
+      bioText: "With over a decade of clinical excellence and academic tenure at Mumbai's top premier institutions (Nair Hospital & JJ Hospital), Dr. Siddhi offers compassionate dental diagnostics with zero compromise on treatment quality.",
+      check1: "Specialist MDS Master Degree Training",
+      check2: "Former Academic Faculty at Grant Medical College & JJ Hospital",
+      check3: "Deep Focus on Anatomic Preservation & Patient Comfort",
+      servicesTag: "Our Care Spectrum",
+      servicesTitle: "Tailored Dental Treatments",
+      servicesSubtitle: "From preventative cleanings to advanced root canal therapy, every treatment plan is transparently discussed.",
+      learnMore: "Learn More",
+      viewAllServices: "View All Dental Services",
+      reviewsTag: "Patient Satisfaction",
+      reviewsTitle: "What Our Patients Say",
+      reviewsSubtitle: "Real experiences from verified patients at OneDent Dental Clinic.",
+      visitTitle: "Visit OneDent Dental Clinic Today",
+      waBtn: "Book WhatsApp Appointment",
+      callBtn: "Call +91 93263 42157"
+    },
+    about: {
+      tag: "About OneDent",
+      title: "Patient-Centric Dental Care",
+      subtitle: "Creating healthy smiles in a warm, pristine, and modern clinical environment.",
+      philosophy: "Our Dental Philosophy",
+      p1: "At OneDent Dental Clinic, we believe dentistry should be gentle, transparent, and completely individualized. Every patient receives a detailed diagnostic overview before any treatment commences.",
+      p2: "Located convenient in Mira Road East, our clinic boasts modern ultrasonic devices, digital diagnostics, and high-standard sterilization standards inspired by global dental protocols.",
+      bullet1: "Hygienic Environment",
+      bullet1Desc: "Strict autoclave sterilization for every instrument before treatment.",
+      bullet2: "Honest Diagnostics",
+      bullet2Desc: "Transparent discussion of dental conditions without forced procedures."
+    },
+    services: {
+      tag: "Clinical Treatments",
+      title: "Comprehensive Dental Care",
+      subtitle: "State-of-the-art procedures tailored for long-term oral health.",
+      bookSlot: "Book Treatment Slot",
+      serviceTitle: "Treatments & Services"
+    },
+    reviews: {
+      tag: "Google Rating 5.0",
+      title: "Patient Testimonials",
+      subtitle: "Honest feedback from patients treated at OneDent Dental Clinic.",
+      allRatings: "All Ratings",
+      stars5: "5 Stars",
+      stars4: "4 Stars",
+      stars3: "3 Stars",
+      viewGoogle: "View All Reviews on Google Maps"
+    },
+    gallery: {
+      tag: "Clinic Atmosphere",
+      title: "Facility & Interior Tour",
+      subtitle: "Take a look inside OneDent Dental Clinic in Mira Road East."
+    },
+    contact: {
+      tag: "Get In Touch",
+      title: "Book Your Visit",
+      subtitle: "Submit your request below to open a direct WhatsApp booking message.",
+      formTitle: "Appointment Request Form",
+      name: "Full Name",
+      phone: "Phone Number",
+      date: "Preferred Date",
+      time: "Preferred Time",
+      treatment: "Select Treatment",
+      notes: "Additional Notes or Symptoms",
+      submit: "Send Booking via WhatsApp",
+      addressLabel: "Clinic Location",
+      phoneLabel: "Direct Line",
+      hoursTitle: "Operating Hours",
+      whatsappLabel: "WhatsApp"
+    }
+  }
+};

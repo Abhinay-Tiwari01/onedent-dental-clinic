@@ -1,0 +1,25 @@
+@font-face {
+  font-family: 'Noto Sans Hindi';
+  src: url('https://fonts.gstatic.com/s/notosans/v36/o-6pV6q6w4J1c4c.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Noto Sans Marathi';
+  src: url('https://fonts.gstatic.com/s/notosans/v36/o-6pV6q6w4J1c4c.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+}
+
+html[lang="hi"] {
+  font-family: 'Noto Sans Hindi', 'Segoe UI', sans-serif !important;
+}
+
+html[lang="mr"] {
+  font-family: 'Noto Sans Marathi', 'Segoe UI', sans-serif !important;
+}
+
+html[lang="en"] {
+  font-family: var(--font-main);
+}

@@ -1,0 +1,22 @@
+:root {
+  --primary: #1B3A57;
+  --secondary: #00A6C8;
+  --accent: #7FDBEA;
+  --background: #E6F6F9;
+  --white: #FFFFFF;
+  --text-dark: #1B3A57;
+  --text-muted: #607D8B;
+  --border-light: rgba(0, 166, 200, 0.15);
+  
+  --shadow-sm: 0 4px 12px rgba(27, 58, 87, 0.04);
+  --shadow-md: 0 12px 32px rgba(27, 58, 87, 0.08);
+  --shadow-lg: 0 24px 48px rgba(27, 58, 87, 0.12);
+  
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 9999px;
+  
+  --font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
