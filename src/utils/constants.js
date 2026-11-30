@@ -27,19 +27,22 @@ export const SERVICES = [
     id: "rct",
     title: "Root Canal Treatment (RCT)",
     description: "Advanced precision root canal procedures to save infection-damaged teeth while maintaining natural root stability.",
-    icon: "Activity"
+    icon: "Activity",
+    tag: "Pain-free"
   },
   {
     id: "fillings",
     title: "Composite Dental Fillings",
     description: "Tooth-colored, aesthetic restoration to eliminate cavities while matching your exact natural tooth shade.",
-    icon: "ShieldCheck"
+    icon: "ShieldCheck",
+    tag: "Tooth-colored"
   },
   {
     id: "extractions",
     title: "Pain-Conscious Extraction",
     description: "Gentle removal of severely damaged or impacted wisdom teeth performed under high standard hygienic protocol.",
-    icon: "Scissors"
+    icon: "Scissors",
+    tag: "Same-day"
   },
   {
     id: "cleaning",

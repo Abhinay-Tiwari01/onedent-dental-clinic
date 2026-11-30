@@ -7,101 +7,6 @@ import { updatePageSEO } from '../../utils/seo';
 import { translations } from '../../utils/translations';
 import './Contact.css';
 
-const TreatmentSelect = ({ value, options, onChange, label, className }) => {
-  const [isOpen, setIsOpen] = useState(false);
-  const wrapperRef = useRef(null);
-  const selectedOption = options.find((o) => o.value === value);
-
-  useEffect(() => {
-    const handleClickOutside = (event) => {
-      if (wrapperRef.current && !wrapperRef.current.contains(event.target)) {
-        setIsOpen(false);
-      }
-    };
-    const handleEscape = (event) => {
-      if (event.key === 'Escape') {
-        setIsOpen(false);
-      }
-    };
-    document.addEventListener('mousedown', handleClickOutside);
-    document.addEventListener('keydown', handleEscape);
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-      document.removeEventListener('keydown', handleEscape);
-    };
-  }, []);
-
-  const handleOptionClick = (optionValue) => {
-    onChange(optionValue);
-    setIsOpen(false);
-  };
-
-  const handleKeyDown = (event, optionValue, index) => {
-    if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault();
-      onChange(optionValue);
-      setIsOpen(false);
-    } else if (event.key === 'ArrowDown') {
-      event.preventDefault();
-    } else if (event.key === 'ArrowUp') {
-      event.preventDefault();
-    } else if (event.key === 'Escape') {
-      setIsOpen(false);
-    }
-  };
-
-  return (
-    <div className={`treatment-select ${className || ''}`} ref={wrapperRef}>
-      <div className="treatment-select-wrapper">
-        <label className="treatment-select-label">{label}</label>
-        <button
-          type="button"
-          className={`treatment-select-trigger ${isOpen ? 'open' : ''}`}
-          onClick={() => setIsOpen(!isOpen)}
-          aria-haspopup="listbox"
-          aria-expanded={isOpen}
-          aria-label={label}
-        >
-          <span className="treatment-select-value">{selectedOption?.label}</span>
-          <ChevronDown
-            size={16}
-            className={`treatment-select-chevron ${isOpen ? 'open' : ''}`}
-          />
-        </button>
-        {isOpen && (
-          <ul className="treatment-select-menu" role="listbox" aria-label={label}>
-            {options.map((option, index) => (
-              <li
-                key={option.value}
-                role="option"
-                aria-selected={value === option.value}
-                className={`treatment-select-option ${value === option.value ? 'active' : ''}`}
-                onClick={() => onChange(option.value)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    onChange(option.value);
-                    setIsOpen(false);
-                  } else if (e.key === 'ArrowDown') {
-                    e.preventDefault();
-                  } else if (e.key === 'ArrowUp') {
-                    e.preventDefault();
-                  } else if (e.key === 'Escape') {
-                    setIsOpen(false);
-                  }
-                }}
-                tabIndex={value === option.value ? 0 : -1}
-              >
-                {option.label}
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
-    </div>
-  );
-};
-
 const Contact = () => {
   const t = translations.en.contact;
 
@@ -116,17 +21,23 @@ const Contact = () => {
   });
 
   const [ampmOpen, setAmpmOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
   const ampmWrapperRef = useRef(null);
+  const treatmentWrapperRef = useRef(null);
 
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (ampmWrapperRef.current && !ampmWrapperRef.current.contains(event.target)) {
         setAmpmOpen(false);
       }
+      if (treatmentWrapperRef.current && !treatmentWrapperRef.current.contains(event.target)) {
+        setIsOpen(false);
+      }
     };
     const handleEscape = (event) => {
       if (event.key === 'Escape') {
         setAmpmOpen(false);
+        setIsOpen(false);
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
@@ -176,6 +87,7 @@ const Contact = () => {
   };
 
   const treatmentOptions = SERVICES.map(s => ({ value: s.title, label: s.title }));
+  const selectedOption = treatmentOptions.find((o) => o.value === formData.service);
 
   return (
     <div className="contact-page">
@@ -218,22 +130,24 @@ const Contact = () => {
 
           <form className="appointment-form" onSubmit={handleSubmit}>
             <h3>{t.formTitle}</h3>
-            <div className="form-group">
-              <label>{t.name}</label>
+            <div className="contact-form__group">
+              <label className="contact-form__label">{t.name}</label>
               <input
                 type="text"
+                className="contact-form__input"
                 required
                 placeholder="e.g. Ramesh Kumar"
                 value={formData.name}
                 onChange={(e) => setFormData({...formData, name: e.target.value})}
               />
             </div>
-            <div className="form-group phone-field">
-              <label>{t.phone}</label>
-              <div className="phone-input-wrapper">
-                <span className="country-code">+91</span>
+            <div className="contact-form__group">
+              <label className="contact-form__label">{t.phone}</label>
+              <div className="contact-form__phone-wrapper">
+                <span className="contact-form__country-code">+91</span>
                 <input
                   type="tel"
+                  className="contact-form__phone-input"
                   required
                   maxLength={10}
                   placeholder="98765 43210"
@@ -248,25 +162,27 @@ const Contact = () => {
                 />
               </div>
               {formData.phone && formData.phone.length < 10 && (
-                <span className="field-error">Enter 10-digit mobile number</span>
+                <span className="contact-form__error">Enter 10-digit mobile number</span>
               )}
             </div>
-            <div className="form-row">
-              <div className="form-group">
-                <label>{t.date}</label>
+            <div className="contact-form__row">
+              <div className="contact-form__group">
+                <label className="contact-form__label">{t.date}</label>
                 <input
                   type="date"
+                  className="contact-form__input"
                   required
                   value={formData.date}
                   onChange={(e) => setFormData({...formData, date: e.target.value})}
                   min={new Date().toISOString().split('T')[0]}
                 />
               </div>
-              <div className="form-group time-field">
-                <label>{t.time}</label>
-                <div className="time-input-group">
+              <div className="contact-form__group">
+                <label className="contact-form__label">{t.time}</label>
+                <div className="contact-form__time-group">
                   <input
                     type="text"
+                    className="contact-form__time-input"
                     required
                     placeholder="HH:MM"
                     value={formData.time}
@@ -274,65 +190,101 @@ const Contact = () => {
                     maxLength={5}
                     inputMode="numeric"
                   />
-                  <div className="glass-select ampm-select-wrapper" ref={ampmWrapperRef}>
-                    <div className="glass-select-wrapper">
-                      <button
-                        type="button"
-                        className={`glass-select-trigger ${ampmOpen ? 'open' : ''}`}
-                        onClick={() => setAmpmOpen(!ampmOpen)}
-                        aria-haspopup="listbox"
-                        aria-expanded={ampmOpen}
-                        aria-label={t.time}
-                      >
-                        <span className="glass-select-value">{formData.ampm}</span>
-                        <ChevronDown
-                          size={16}
-                          className={`glass-select-chevron ${ampmOpen ? 'open' : ''}`}
-                        />
-                      </button>
-                      {ampmOpen && (
-                        <ul className="glass-select-menu" role="listbox" aria-label={t.time}>
-                          <li
-                            role="option"
-                            aria-selected={formData.ampm === 'AM'}
-                            className={`glass-select-option ${formData.ampm === 'AM' ? 'active' : ''}`}
-                            onClick={() => { setFormData(prev => ({ ...prev, ampm: 'AM' })); setAmpmOpen(false); }}
-                          >
-                            AM
-                          </li>
-                          <li
-                            role="option"
-                            aria-selected={formData.ampm === 'PM'}
-                            className={`glass-select-option ${formData.ampm === 'PM' ? 'active' : ''}`}
-                            onClick={() => { setFormData(prev => ({ ...prev, ampm: 'PM' })); setAmpmOpen(false); }}
-                          >
-                            PM
-                          </li>
-                        </ul>
-                      )}
-                    </div>
+                  <div className="contact-form__ampm-wrapper" ref={ampmWrapperRef}>
+                    <button
+                      type="button"
+                      className={`contact-form__ampm-trigger ${ampmOpen ? 'open' : ''}`}
+                      onClick={() => setAmpmOpen(!ampmOpen)}
+                      aria-haspopup="listbox"
+                      aria-expanded={ampmOpen}
+                      aria-label={t.time}
+                    >
+                      {formData.ampm}
+                    </button>
+                    {ampmOpen && (
+                      <ul className="contact-form__ampm-menu" role="listbox" aria-label={t.time}>
+                        <li
+                          role="option"
+                          aria-selected={formData.ampm === 'AM'}
+                          className={`contact-form__ampm-option ${formData.ampm === 'AM' ? 'active' : ''}`}
+                          onClick={() => { setFormData(prev => ({ ...prev, ampm: 'AM' })); setAmpmOpen(false); }}
+                        >
+                          AM
+                        </li>
+                        <li
+                          role="option"
+                          aria-selected={formData.ampm === 'PM'}
+                          className={`contact-form__ampm-option ${formData.ampm === 'PM' ? 'active' : ''}`}
+                          onClick={() => { setFormData(prev => ({ ...prev, ampm: 'PM' })); setAmpmOpen(false); }}
+                        >
+                          PM
+                        </li>
+                      </ul>
+                    )}
                   </div>
                 </div>
               </div>
             </div>
-            <div className="form-group">
-              <TreatmentSelect
-                value={formData.service}
-                options={treatmentOptions}
-                onChange={(value) => setFormData(prev => ({ ...prev, service: value }))}
-                label={t.treatment}
-              />
+            <div className="contact-form__group">
+              <div className="contact-form__treatment-select">
+                <label className="contact-form__label">{t.treatment}</label>
+                <div className="contact-form__treatment-wrapper">
+                  <button
+                    type="button"
+                    className={`contact-form__treatment-trigger ${isOpen ? 'open' : ''}`}
+                    onClick={() => setIsOpen(!isOpen)}
+                    aria-haspopup="listbox"
+                    aria-expanded={isOpen}
+                    aria-label={t.treatment}
+                  >
+                    <span className="contact-form__treatment-value">{selectedOption?.label}</span>
+                    <ChevronDown
+                      size={16}
+                      className="contact-form__treatment-chevron"
+                    />
+                  </button>
+                  {isOpen && (
+                    <ul className="contact-form__treatment-menu" role="listbox" aria-label={t.treatment}>
+                      {treatmentOptions.map((option, index) => (
+                        <li
+                          key={option.value}
+                          role="option"
+                          aria-selected={formData.service === option.value}
+                          className={`contact-form__treatment-option ${formData.service === option.value ? 'active' : ''}`}
+                          onClick={() => {
+                            setFormData(prev => ({ ...prev, service: option.value }));
+                            setIsOpen(false);
+                          }}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.preventDefault();
+                              setFormData(prev => ({ ...prev, service: option.value }));
+                              setIsOpen(false);
+                            } else if (e.key === 'Escape') {
+                              setIsOpen(false);
+                            }
+                          }}
+                          tabIndex={formData.service === option.value ? 0 : -1}
+                        >
+                          {option.label}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </div>
             </div>
-            <div className="form-group">
-              <label>{t.notes}</label>
+            <div className="contact-form__group">
+              <label className="contact-form__label">{t.notes}</label>
               <textarea
+                className="contact-form__textarea"
                 rows="3"
                 placeholder="Describe your issue or preferred time"
                 value={formData.notes}
                 onChange={(e) => setFormData({...formData, notes: e.target.value})}
               ></textarea>
             </div>
-            <Button type="submit" size="large" icon={MessageCircle}>{t.submit}</Button>
+            <Button type="submit" size="large" icon={MessageCircle} className="contact-form__submit">{t.submit}</Button>
           </form>
         </div>
       </div>

@@ -2,23 +2,24 @@ import React from 'react';
 import { Calendar, ArrowRight, MessageCircle, Phone } from 'lucide-react';
 import './Button.css';
 
-const Button = ({ children, variant = "primary", size = "medium", icon, ...props }) => {
-  const getIcon = () => {
-    if (icon === 'Calendar') return <Calendar size={size === 'large' ? 20 : 16} />;
-    if (icon === 'ArrowRight') return <ArrowRight size={size === 'large' ? 20 : 16} />;
-    if (icon === 'MessageCircle') return <MessageCircle size={size === 'large' ? 20 : 16} />;
-    if (icon === 'Phone') return <Phone size={size === 'large' ? 20 : 16} />;
-    return null;
-  };
-
-  const iconElement = getIcon();
-
+const Button = ({ children, variant = "primary", size = "medium", icon: Icon, className = "", ...props }) => {
   return (
     <button
-      className={`btn btn-${variant} btn-${size}`}
+      className={`btn btn-${variant} btn-${size} ${className}`}
       {...props}
     >
-      {iconElement && <span className="btn-icon">{iconElement}</span>}
+      {Icon && (
+        <span className="btn-icon">
+          {typeof Icon === 'string' ? (
+            Icon === 'Calendar' ? <Calendar size={size === 'large' ? 20 : 16} /> :
+            Icon === 'ArrowRight' ? <ArrowRight size={size === 'large' ? 20 : 16} /> :
+            Icon === 'MessageCircle' ? <MessageCircle size={size === 'large' ? 20 : 16} /> :
+            Icon === 'Phone' ? <Phone size={size === 'large' ? 20 : 16} /> : null
+          ) : (
+            <Icon size={size === 'large' ? 20 : 16} />
+          )}
+        </span>
+      )}
       {children}
     </button>
   );

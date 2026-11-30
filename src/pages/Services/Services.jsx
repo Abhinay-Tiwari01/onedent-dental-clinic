@@ -1,5 +1,5 @@
 import React from 'react';
-import { Shield, ArrowRight } from 'lucide-react';
+import { Shield, ArrowRight, Activity, Sparkles, Heart, Scissors, ClipboardCheck, Sun, Stethoscope } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { SERVICES } from '../../utils/constants';
 import Button from '../../components/common/Button/Button';
@@ -15,8 +15,21 @@ const Services = () => {
     updatePageSEO({ title: 'Treatments & Services', description: 'Comprehensive dental treatments at OneDent Dental Clinic.' });
   }, []);
 
+  const getServiceIcon = (id) => {
+    switch (id) {
+      case 'rct': return <Activity size={32} />;
+      case 'fillings': return <Sparkles size={32} />;
+      case 'extractions': return <Heart size={32} />;
+      case 'cleaning': return <Shield size={32} />;
+      case 'whitening': return <Sun size={32} />;
+      case 'pediatric': return <Stethoscope size={32} />;
+      case 'consultation': return <ClipboardCheck size={32} />;
+      default: return <Shield size={32} />;
+    }
+  };
+
   return (
-    <div className="services-page ">
+    <div className="services-page">
       <div className="container">
         <div className="text-center mb-5">
           <span className="section-tag">{t.tag}</span>
@@ -26,21 +39,28 @@ const Services = () => {
 
         <div className="full-services-list">
           {SERVICES.map((s) => (
-            <div key={s.id} className="service-card">
-              <div className="service-icon">
-                <Shield size={28} color="#00A6C8" />
+            <div key={s.id} className="service-card redesigned-card">
+              {s.tag && <span className="service-tag-label">{s.tag}</span>}
+
+              <div className="service-icon-box">
+                {getServiceIcon(s.id)}
               </div>
+
               <div className="service-content">
                 <h3>{s.title}</h3>
-                <p>{s.description}</p>
+                <p className="service-description">{s.description}</p>
               </div>
-              <div className="service-footer">
+
+              <div className="service-divider"></div>
+
+              <div className="service-action">
                 <a
                   href={generateWhatsAppLink(`Hello OneDent Clinic, I want to inquire about ${s.title}`)}
                   target="_blank"
                   rel="noopener noreferrer"
+                  className="full-width-link"
                 >
-                  <Button variant="outline" size="small" icon={ArrowRight}>
+                  <Button variant="primary" className="book-btn" icon={ArrowRight}>
                     {t.bookSlot}
                   </Button>
                 </a>

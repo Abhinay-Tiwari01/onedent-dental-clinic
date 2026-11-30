@@ -1,0 +1,48 @@
+# Cloudflare Pages _headers file for caching
+
+# Cache static assets for a long time (1 year)
+# These have hashed filenames from Vite build
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Cache images for a long time
+/images/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Cache PWA icons
+/pwa-*.png
+  Cache-Control: public, max-age=31536000, immutable
+/maskable-icon-512x512.png
+  Cache-Control: public, max-age=31536000, immutable
+/apple-touch-icon.png
+  Cache-Control: public, max-age=31536000, immutable
+/favicon.ico
+  Cache-Control: public, max-age=31536000, immutable
+
+# Cache manifest and service worker
+/manifest.webmanifest
+  Cache-Control: public, max-age=31536000, immutable
+/sw.js
+  Cache-Control: public, max-age=31536000, immutable
+/workbox-*.js
+  Cache-Control: public, max-age=31536000, immutable
+
+# No cache for index.html - always check for updates
+/index.html
+  Cache-Control: no-cache, must-revalidate
+
+# Cache robots.txt and sitemap.xml for a day
+/robots.txt
+  Cache-Control: public, max-age=86400
+/sitemap.xml
+  Cache-Control: public, max-age=86400
+
+# Fonts - cache for a year
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Security headers
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
