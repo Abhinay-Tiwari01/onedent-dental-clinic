@@ -25,7 +25,7 @@
   padding: 8px 16px;
   background: white;
   border-radius: 50px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
   font-size: 0.875rem;
   font-weight: 700;
   color: var(--primary);
@@ -402,6 +402,7 @@
 }
 
 @media (max-width: 1024px) {
+
   .hero-container,
   .doctor-grid {
     grid-template-columns: 1fr;
@@ -409,9 +410,14 @@
   }
 
   .hero-image-box {
-    order: -1;
+    order: 2;
     max-width: 600px;
+    width: 100%;
     margin: 0 auto;
+  }
+
+  .hero-container> :first-child {
+    order: 1;
   }
 
   .services-grid,
@@ -584,5 +590,420 @@
   .cta-buttons .btn {
     width: 100%;
     justify-content: center;
+  }
+}
+
+/* =========================================================
+   Responsive refinements — OneDent Dental Clinic
+   Heading content should be:
+   OneDent Dental Clinic - Gentle, Modern Dental Care in Mira Road East
+   ========================================================= */
+
+/* Prevent horizontal overflow and improve sizing consistency */
+.home-page,
+.home-page * {
+  box-sizing: border-box;
+}
+
+.home-page {
+  width: 100%;
+  overflow-x: clip;
+}
+
+.hero-container,
+.doctor-grid,
+.services-grid,
+.reviews-grid {
+  width: min(100% - 48px, 1200px);
+  margin-inline: auto;
+}
+
+.hero-container>*,
+.doctor-grid>*,
+.services-grid>*,
+.reviews-grid>* {
+  min-width: 0;
+}
+
+/* Large desktop */
+@media (min-width: 1440px) {
+  .hero-container {
+    gap: clamp(48px, 5vw, 80px);
+  }
+
+  .hero-title {
+    font-size: clamp(3.25rem, 3.5vw, 4.25rem);
+  }
+
+  .hero-image-box {
+    max-height: 720px;
+  }
+}
+
+/* Laptop and tablet landscape */
+@media (max-width: 1024px) {
+  .hero-section {
+    min-height: auto;
+    padding: 120px 0 64px;
+  }
+
+  .hero-container,
+  .doctor-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
+
+  .hero-container> :first-child {
+    order: 1;
+  }
+
+  .hero-image-box {
+    order: 2;
+    width: min(100%, 620px);
+    max-height: 620px;
+    aspect-ratio: 16 / 11;
+    margin-inline: auto;
+  }
+
+  .doctor-grid {
+    gap: 32px;
+  }
+
+  .doc-image-frame {
+    width: min(100%, 620px);
+    margin-inline: auto;
+  }
+
+  .doc-image-frame img {
+    height: auto;
+    max-height: 460px;
+    aspect-ratio: 16 / 10;
+  }
+
+  .services-grid,
+  .reviews-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Tablet and mobile */
+@media (max-width: 768px) {
+  .hero-section {
+    min-height: auto;
+    padding: 104px 0 52px;
+  }
+
+  .hero-container,
+  .doctor-grid,
+  .services-grid,
+  .reviews-grid {
+    width: min(100% - 36px, 620px);
+  }
+
+  .hero-container {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 28px;
+  }
+
+  .hero-container> :first-child {
+    order: 1;
+  }
+
+  .hero-image-box {
+    order: 2;
+    width: 100%;
+    max-width: none;
+    aspect-ratio: 16 / 11;
+    border-radius: 20px;
+  }
+
+  .hero-title {
+    font-size: clamp(2rem, 6vw, 2.65rem);
+    line-height: 1.12;
+    overflow-wrap: anywhere;
+    margin-bottom: 16px;
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    line-height: 1.65;
+    margin-bottom: 24px;
+  }
+
+  .badge {
+    margin-bottom: 18px;
+    max-width: 100%;
+    white-space: normal;
+  }
+
+  .hero-actions {
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+    min-height: 48px;
+    justify-content: center;
+  }
+
+  .hero-trust {
+    justify-content: flex-start;
+    gap: 12px 18px;
+  }
+
+  .doctor-section,
+  .services-preview,
+  .reviews-section {
+    padding: 64px 0;
+  }
+
+  .doctor-grid {
+    gap: 28px;
+  }
+
+  .doc-image-frame img {
+    height: auto;
+    aspect-ratio: 16 / 10;
+    border-radius: 20px;
+  }
+
+  .doc-bio {
+    line-height: 1.7;
+  }
+
+  .services-grid,
+  .reviews-grid {
+    gap: 18px;
+  }
+
+  .service-card {
+    padding: 24px;
+  }
+
+  .review-header {
+    padding: 20px 20px 12px;
+  }
+
+  .review-text {
+    padding: 0 20px 16px;
+  }
+
+  .review-footer {
+    padding: 14px 20px 18px;
+  }
+
+  .cta-location {
+    margin: 0 16px;
+    padding: 48px 0 32px;
+    border-radius: 20px;
+  }
+
+  .cta-box {
+    padding: 36px 24px;
+  }
+
+  .cta-buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cta-buttons .btn {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    justify-content: center;
+  }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+  .hero-section {
+    padding: 92px 0 40px;
+  }
+
+  .hero-container,
+  .doctor-grid,
+  .services-grid,
+  .reviews-grid {
+    width: calc(100% - 32px);
+  }
+
+  .hero-container {
+    gap: 22px;
+  }
+
+  .hero-title {
+    font-size: clamp(1.8rem, 8vw, 2.2rem);
+    line-height: 1.14;
+    letter-spacing: -0.025em;
+  }
+
+  .hero-desc {
+    font-size: 0.94rem;
+    line-height: 1.65;
+  }
+
+  .hero-image-box {
+    aspect-ratio: 4 / 3;
+    border-radius: 16px;
+  }
+
+  .doctor-badge {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    padding: 12px 14px;
+    gap: 10px;
+    border-radius: 12px;
+  }
+
+  .doctor-badge strong {
+    font-size: 0.88rem;
+  }
+
+  .doctor-badge p {
+    font-size: 0.74rem;
+  }
+
+  .hero-trust {
+    gap: 10px 14px;
+    font-size: 0.8rem;
+  }
+
+  .doctor-section,
+  .services-preview,
+  .reviews-section {
+    padding: 48px 0;
+  }
+
+  .doc-image-frame img {
+    aspect-ratio: 4 / 3;
+  }
+
+  .doc-qualifications {
+    font-size: 1rem;
+  }
+
+  .doc-bio {
+    font-size: 0.94rem;
+  }
+
+  .doc-checklist li {
+    align-items: flex-start;
+    font-size: 0.9rem;
+  }
+
+  .expertise-tags {
+    gap: 8px;
+  }
+
+  .expertise-tags li {
+    padding: 7px 12px;
+    font-size: 0.8rem;
+  }
+
+  .services-grid,
+  .reviews-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .service-card {
+    padding: 22px;
+    border-radius: 14px;
+  }
+
+  .service-card h3 {
+    font-size: 1.15rem;
+  }
+
+  .review-card {
+    border-radius: 18px;
+  }
+
+  .review-header {
+    padding: 18px 18px 10px;
+  }
+
+  .review-text {
+    padding: 0 18px 16px;
+    font-size: 0.9rem;
+  }
+
+  .review-footer {
+    padding: 14px 18px 16px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .cta-location {
+    margin: 0 10px;
+    padding: 32px 0 20px;
+    border-radius: 16px;
+  }
+
+  .cta-box {
+    padding: 28px 18px;
+  }
+
+  .cta-info h2 {
+    font-size: clamp(1.65rem, 7vw, 2rem);
+  }
+
+  .cta-address {
+    align-items: flex-start;
+    font-size: 0.9rem;
+    margin-bottom: 24px;
+  }
+}
+
+/* Very narrow phones */
+@media (max-width: 360px) {
+
+  .hero-container,
+  .doctor-grid,
+  .services-grid,
+  .reviews-grid {
+    width: calc(100% - 24px);
+  }
+
+  .hero-title {
+    font-size: 1.7rem;
+  }
+
+  .hero-actions .btn {
+    padding-inline: 14px;
+    font-size: 0.9rem;
+  }
+
+  .doctor-badge {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    padding: 10px;
+  }
+
+  .service-card {
+    padding: 18px;
+  }
+
+  .cta-box {
+    padding-inline: 14px;
+  }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+
+  .home-page *,
+  .home-page *::before,
+  .home-page *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }

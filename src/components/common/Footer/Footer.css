@@ -1,17 +1,29 @@
+/* =========================================================
+   Footer.css - fully responsive, compact & elegant on mobile
+   Works with the existing Footer.jsx (no tag/class changes)
+   Breakpoints: >1200 | 993-1200 | 769-992 | <=768 | <=480 | <=360
+   ========================================================= */
+
 .footer {
   background-color: var(--primary);
   color: var(--white);
-  padding: 48px 0 20px;
+  padding: clamp(36px, 5vw, 56px) 0 20px;
+  overflow-x: hidden;
 }
 
 .footer-grid {
   display: grid;
   grid-template-columns: 1.5fr 1fr 1.2fr 1.5fr;
-  gap: clamp(16px, 3vw, 24px);
-  margin-bottom: 24px;
+  gap: clamp(20px, 3vw, 36px);
+  margin-bottom: 28px;
   align-items: start;
 }
 
+.footer-grid>* {
+  min-width: 0;
+}
+
+/* ---------- Brand ---------- */
 .footer-logo {
   display: flex;
   flex-direction: column;
@@ -19,31 +31,34 @@
 }
 
 .footer-logo-title {
-  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
   font-weight: 800;
   color: var(--white);
   line-height: 1.1;
+  letter-spacing: 0.2px;
 }
 
 .footer-logo-sub {
   color: var(--accent);
-  font-size: clamp(0.75rem, 1.2vw, 0.8rem);
+  font-size: clamp(0.75rem, 1.2vw, 0.85rem);
   font-weight: 600;
+  margin-top: 2px;
 }
 
 .footer-desc {
   color: #B0BEC5;
-  font-size: clamp(0.8rem, 1.2vw, 0.875rem);
-  line-height: 1.6;
-  margin-bottom: 12px;
-  max-width: 280px;
+  font-size: clamp(0.82rem, 1.2vw, 0.9rem);
+  line-height: 1.65;
+  margin: 0 0 12px;
+  max-width: 300px;
 }
 
 .footer-doc {
   color: var(--accent);
   font-weight: 600;
-  font-size: clamp(0.8rem, 1.2vw, 0.875rem);
+  font-size: clamp(0.82rem, 1.2vw, 0.9rem);
   line-height: 1.5;
+  margin: 0;
 }
 
 .footer-doc small {
@@ -51,28 +66,36 @@
   font-weight: 400;
   display: block;
   margin-top: 4px;
+  font-size: 0.78rem;
 }
 
+/* ---------- Headings ---------- */
 .footer-heading {
-  font-size: clamp(0.9rem, 1.4vw, 1rem);
+  font-size: clamp(0.92rem, 1.4vw, 1rem);
   font-weight: 700;
-  margin-bottom: 16px;
+  margin: 0 0 16px;
+  padding-bottom: 8px;
   color: var(--white);
   position: relative;
+  letter-spacing: 0.3px;
 }
 
 .footer-heading::after {
   content: '';
   position: absolute;
-  bottom: -6px;
+  bottom: 0;
   left: 0;
   width: 28px;
   height: 2px;
+  border-radius: 2px;
   background-color: var(--secondary);
 }
 
+/* ---------- Links ---------- */
 .footer-links {
   list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -81,7 +104,9 @@
 .footer-links a {
   color: #B0BEC5;
   transition: var(--transition);
-  font-size: clamp(0.8rem, 1.2vw, 0.875rem);
+  font-size: clamp(0.82rem, 1.2vw, 0.9rem);
+  display: inline-block;
+  padding: 2px 0;
 }
 
 .footer-links a:hover {
@@ -89,6 +114,7 @@
   padding-left: 4px;
 }
 
+/* ---------- Hours ---------- */
 .footer-hours {
   display: flex;
   flex-direction: column;
@@ -98,7 +124,7 @@
 .hours-row {
   display: flex;
   flex-direction: column;
-  font-size: clamp(0.75rem, 1.2vw, 0.85rem);
+  font-size: clamp(0.78rem, 1.2vw, 0.88rem);
   line-height: 1.5;
 }
 
@@ -109,12 +135,15 @@
 
 .hours-row .time {
   color: #B0BEC5;
-  margin-top: 4px;
-  line-height: 1.4;
+  margin-top: 3px;
+  line-height: 1.45;
 }
 
+/* ---------- Contact ---------- */
 .footer-contact-list {
   list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -125,29 +154,30 @@
   align-items: flex-start;
   gap: 10px;
   color: #B0BEC5;
-  font-size: clamp(0.75rem, 1.2vw, 0.85rem);
+  font-size: clamp(0.78rem, 1.2vw, 0.88rem);
   line-height: 1.6;
+  overflow-wrap: anywhere;
 }
 
 .footer-contact-list .icon {
   color: var(--secondary);
   flex-shrink: 0;
-  margin-top: 2px;
+  margin-top: 3px;
 }
 
 .footer-contact-list a {
   color: inherit;
-  word-break: break-word;
-  display: inline-block;
-  min-height: 44px;
+  overflow-wrap: anywhere;
   display: flex;
   align-items: center;
+  min-height: 28px;
 }
 
 .footer-contact-list a:hover {
   color: var(--accent);
 }
 
+/* ---------- Bottom bar ---------- */
 .footer-bottom {
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   padding-top: 16px;
@@ -155,76 +185,199 @@
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px 16px;
   font-size: clamp(0.7rem, 1.1vw, 0.8rem);
   color: #90A4AE;
+}
+
+.footer-bottom p {
+  margin: 0;
 }
 
 .credit {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 6px;
 }
 
-@media (max-width: 992px) {
+/* ---------- Small laptops ---------- */
+@media (max-width: 1200px) {
   .footer-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: clamp(16px, 2vw, 24px);
-    margin-bottom: 20px;
+    grid-template-columns: 1.3fr 1fr 1.2fr 1.4fr;
+    gap: clamp(18px, 2.5vw, 28px);
   }
 }
 
+/* ---------- Tablets: 2 columns ---------- */
+@media (max-width: 992px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px 32px;
+    margin-bottom: 22px;
+  }
+
+  .footer-desc {
+    max-width: 100%;
+  }
+}
+
+/* ---------- Mobile: compact 2-column layout ----------
+   Row 1: Brand (full width, centered)
+   Row 2: Quick Links | Operating Hours (side by side)
+   Row 3: Contact (full width, tidy card)                */
 @media (max-width: 768px) {
   .footer {
-    padding: 40px 0 16px;
+    padding: 28px 0 14px;
   }
 
   .footer-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px 18px;
+    margin-bottom: 18px;
+    text-align: left;
+  }
+
+  /* Brand: full width, centered, compact */
+  .footer-grid> :nth-child(1) {
+    grid-column: 1 / -1;
     text-align: center;
-    gap: clamp(24px, 4vw, 32px);
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   }
 
   .footer-logo {
     align-items: center;
+    margin-bottom: 8px;
   }
 
   .footer-desc {
-    max-width: none;
+    max-width: 420px;
+    margin: 0 auto 10px;
+    font-size: 0.82rem;
+    line-height: 1.55;
+  }
+
+  .footer-doc {
+    font-size: 0.82rem;
+  }
+
+  .footer-doc small {
+    font-size: 0.74rem;
+    margin-top: 2px;
+  }
+
+  /* Headings: smaller, tighter */
+  .footer-heading {
+    font-size: 0.9rem;
+    margin-bottom: 12px;
+    padding-bottom: 7px;
   }
 
   .footer-heading::after {
-    left: 50%;
-    transform: translateX(-50%);
+    width: 24px;
+  }
+
+  .footer-links {
+    gap: 6px;
+  }
+
+  .footer-links a {
+    font-size: 0.82rem;
   }
 
   .footer-links a:hover {
     padding-left: 0;
   }
 
-  .footer-contact-list li {
-    justify-content: center;
+  .footer-hours {
+    gap: 10px;
   }
 
-  .footer-contact-list a {
-    display: flex;
-    justify-content: center;
+  .hours-row {
+    font-size: 0.78rem;
+  }
+
+  /* Contact: full width, subtle card */
+  .footer-grid> :nth-child(4) {
+    grid-column: 1 / -1;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 16px;
+  }
+
+  .footer-grid> :nth-child(4) .footer-heading {
+    margin-bottom: 12px;
+  }
+
+  .footer-contact-list {
+    gap: 10px;
+  }
+
+  .footer-contact-list li {
+    font-size: 0.82rem;
+    gap: 10px;
     align-items: center;
   }
 
+  .footer-contact-list .icon {
+    margin-top: 0;
+  }
+
+  .footer-contact-list a {
+    min-height: 32px;
+  }
+
+  /* Bottom bar */
   .footer-bottom {
     flex-direction: column;
     text-align: center;
-    gap: 8px;
+    gap: 6px;
+    padding-top: 14px;
+    font-size: 0.72rem;
+  }
+
+  .credit {
+    justify-content: center;
   }
 }
 
-@media (max-width: 600px) {
-  .footer-bottom {
-    gap: 8px;
+/* ---------- Small phones ---------- */
+@media (max-width: 480px) {
+  .footer-grid {
+    gap: 20px 14px;
   }
 
-  .footer-bottom p {
-    margin: 0;
+  .footer-grid> :nth-child(4) {
+    padding: 14px;
+  }
+
+  .footer-contact-list li,
+  .footer-contact-list a {
+    font-size: 0.8rem;
+  }
+}
+
+/* ---------- Very small phones (<=360px): single column ---------- */
+@media (max-width: 360px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-grid> :nth-child(2),
+  .footer-grid> :nth-child(3) {
+    text-align: center;
+  }
+
+  .footer-grid> :nth-child(2) .footer-heading::after,
+  .footer-grid> :nth-child(3) .footer-heading::after {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .footer-links,
+  .footer-hours {
+    align-items: center;
   }
 }

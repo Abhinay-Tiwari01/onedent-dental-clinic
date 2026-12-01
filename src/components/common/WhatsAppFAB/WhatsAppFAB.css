@@ -1,105 +1,196 @@
+/* =========================================================
+   WhatsAppFAB.css
+   Round gradient button with pulse ring. Expands to show the
+   phone number on hover/keyboard focus (desktop). On touch
+   devices it stays a clean round button, tap opens WhatsApp.
+   ========================================================= */
+
+:root {
+  --fab-size: 58px;
+  --fab-offset-x: 24px;
+  --fab-offset-y: 24px;
+}
+
 .whatsapp-fab {
   position: fixed;
-  bottom: clamp(20px, 3vh, 24px);
-  right: clamp(20px, 3vw, 24px);
+  right: max(var(--fab-offset-x), env(safe-area-inset-right));
+  bottom: max(var(--fab-offset-y), env(safe-area-inset-bottom));
   z-index: 1000;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 0;
-  padding: clamp(12px, 2vw, 15px);
-  background: #25D366;
-  color: white;
-  border-radius: 50px;
-  box-shadow: 0 4px 16px rgba(37, 211, 102, 0.4);
-  cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  overflow: hidden;
-  white-space: nowrap;
+  justify-content: center;
+  height: var(--fab-size);
+  min-width: var(--fab-size);
+  padding: 0 calc((var(--fab-size) - 26px) / 2);
+  background: linear-gradient(145deg, #3FE57C 0%, #25D366 45%, #128C7E 100%);
+  color: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  box-shadow:
+    0 8px 22px rgba(18, 140, 126, 0.45),
+    0 2px 6px rgba(0, 0, 0, 0.18),
+    inset 0 1px 1px rgba(255, 255, 255, 0.45);
   text-decoration: none;
+  white-space: nowrap;
   font-weight: 600;
-  font-size: clamp(0.85rem, 1.5vw, 0.9rem);
-  animation: fabEntrance 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  font-size: 0.92rem;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.3s ease,
+    padding 0.3s ease;
+  animation: fabEntrance 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* Soft pulsing ring to draw attention */
+.whatsapp-fab::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  border: 2px solid rgba(37, 211, 102, 0.6);
+  opacity: 0;
+  pointer-events: none;
+  animation: fabPulse 2.6s ease-out 1.2s infinite;
+}
+
+/* Icon */
+.whatsapp-fab .fab-icon,
+.whatsapp-fab>svg:first-child {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.25));
+  transition: transform 0.3s ease;
+}
+
+/* Text (hidden until hover/focus) */
+.fab-text {
+  display: inline-block;
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  padding-left: 0;
+  font-weight: 600;
+  transition: max-width 0.35s ease, opacity 0.25s ease, padding-left 0.3s ease;
+}
+
+/* Expand on hover only where hover exists (not sticky on touch) */
+@media (hover: hover) and (pointer: fine) {
+  .whatsapp-fab:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      0 12px 28px rgba(18, 140, 126, 0.55),
+      0 3px 8px rgba(0, 0, 0, 0.2),
+      inset 0 1px 1px rgba(255, 255, 255, 0.5);
+  }
+
+  .whatsapp-fab:hover .fab-text {
+    max-width: 200px;
+    opacity: 1;
+    padding-left: 10px;
+  }
+
+  .whatsapp-fab:hover .fab-icon,
+  .whatsapp-fab:hover>svg:first-child {
+    transform: rotate(-8deg) scale(1.08);
+  }
+
+  .whatsapp-fab:hover::before {
+    animation: none;
+  }
+}
+
+.whatsapp-fab:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px rgba(37, 211, 102, 0.5), 0 8px 22px rgba(18, 140, 126, 0.45);
+}
+
+.whatsapp-fab:focus-visible .fab-text {
+  max-width: 200px;
+  opacity: 1;
+  padding-left: 10px;
+}
+
+.whatsapp-fab:active {
+  transform: scale(0.94);
 }
 
 @keyframes fabEntrance {
   from {
     opacity: 0;
-    transform: translateY(20px) scale(0.9);
+    transform: translateY(24px) scale(0.8);
   }
+
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
   }
 }
 
-.whatsapp-fab:hover,
-.whatsapp-fab:focus {
-  gap: 10px;
-  padding-right: clamp(16px, 3vw, 20px);
-  border-radius: 30px;
-  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
+@keyframes fabPulse {
+  0% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+
+  70% {
+    opacity: 0;
+    transform: scale(1.45);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.45);
+  }
 }
 
-.fab-text {
-  opacity: 0;
-  width: 0;
-  transition: all 0.3s ease;
-  overflow: hidden;
-  font-weight: 600;
+/* ---------- Tablets ---------- */
+@media (max-width: 768px) {
+  :root {
+    --fab-size: 54px;
+    --fab-offset-x: 18px;
+    --fab-offset-y: 18px;
+  }
 }
 
-.whatsapp-fab:hover .fab-text,
-.whatsapp-fab:focus .fab-text {
-  opacity: 1;
-  width: auto;
+/* ---------- Phones ---------- */
+@media (max-width: 480px) {
+  :root {
+    --fab-size: 52px;
+    --fab-offset-x: 14px;
+    --fab-offset-y: 16px;
+  }
+
+  .whatsapp-fab .fab-icon,
+  .whatsapp-fab>svg:first-child {
+    width: 26px;
+    height: 26px;
+  }
 }
 
-.whatsapp-fab:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 2px;
+/* ---------- Short landscape screens ---------- */
+@media (max-height: 420px) {
+  :root {
+    --fab-size: 46px;
+    --fab-offset-y: 10px;
+  }
 }
 
-@media (prefers-reduced-motion) {
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+
   .whatsapp-fab,
-  .fab-text {
+  .fab-text,
+  .whatsapp-fab .fab-icon {
     transition: none;
     animation: none;
   }
-}
 
-@media (max-width: 768px) {
-  .whatsapp-fab {
-    bottom: clamp(16px, 3vh, 20px);
-    right: clamp(16px, 3vw, 20px);
-    padding: clamp(10px, 2vw, 12px);
-  }
-
-  .whatsapp-fab:hover,
-  .whatsapp-fab:focus {
-    gap: 8px;
-    padding-right: clamp(14px, 3vw, 16px);
-  }
-}
-
-@media (max-width: 480px) {
-  .whatsapp-fab {
-    bottom: 16px;
-    right: 16px;
-    left: 16px;
-    justify-content: center;
-    padding: 12px 20px;
-    border-radius: 16px;
-  }
-
-  .whatsapp-fab:hover,
-  .whatsapp-fab:focus {
-    padding-right: 20px;
-    border-radius: 16px;
-    gap: 10px;
-  }
-
-  .fab-text {
-    opacity: 1;
-    width: auto;
+  .whatsapp-fab::before {
+    animation: none;
+    display: none;
   }
 }

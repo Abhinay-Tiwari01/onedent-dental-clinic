@@ -1,52 +1,104 @@
+/* =========================================================
+   ScrollToTop.css
+   Sits directly above the WhatsApp button on every screen size,
+   centered on the same vertical line. Fades/slides in smoothly.
+   ========================================================= */
+
+:root {
+  --stt-size: 44px;
+}
+
 .scroll-top-btn {
   position: fixed;
-  bottom: 90px;
-  right: 24px;
-  width: 44px;
-  height: 44px;
+  /* WhatsApp FAB bottom offset + FAB size + gap */
+  bottom: calc(max(var(--fab-offset-y, 24px), env(safe-area-inset-bottom)) + var(--fab-size, 58px) + 14px);
+  /* Center on the FAB's vertical axis */
+  right: calc(max(var(--fab-offset-x, 24px), env(safe-area-inset-right)) + (var(--fab-size, 58px) - var(--stt-size)) / 2);
+  width: var(--stt-size);
+  height: var(--stt-size);
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 50%;
   background-color: var(--primary);
   color: var(--white);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 16px rgba(27, 58, 87, 0.25);
+  box-shadow: 0 6px 18px rgba(27, 58, 87, 0.28);
+  cursor: pointer;
   z-index: 900;
+  -webkit-tap-highlight-color: transparent;
+
   opacity: 0;
   visibility: hidden;
-  transform: translateY(10px);
-  transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  transform: translateY(12px) scale(0.9);
+  transition: opacity 0.3s ease,
+    visibility 0.3s ease,
+    transform 0.3s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .scroll-top-btn.visible {
   opacity: 1;
   visibility: visible;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
 }
 
-.scroll-top-btn:hover {
-  background-color: var(--secondary);
-  transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(0, 166, 200, 0.35);
+.scroll-top-btn svg {
+  transition: transform 0.25s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .scroll-top-btn.visible:hover {
+    background-color: var(--secondary);
+    transform: translateY(-4px) scale(1);
+    box-shadow: 0 10px 24px rgba(0, 166, 200, 0.38);
+  }
+
+  .scroll-top-btn:hover svg {
+    transform: translateY(-2px);
+  }
+}
+
+.scroll-top-btn:active {
+  transform: scale(0.92);
 }
 
 .scroll-top-btn:focus-visible {
   outline: 2px solid var(--secondary);
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 
+/* ---------- Tablets ---------- */
 @media (max-width: 768px) {
-  .scroll-top-btn {
-    bottom: 90px;
-    right: 16px;
+  :root {
+    --stt-size: 42px;
   }
 }
 
+/* ---------- Phones ---------- */
 @media (max-width: 480px) {
+  :root {
+    --stt-size: 40px;
+  }
+
   .scroll-top-btn {
-    bottom: 90px;
-    right: 12px;
-    width: 40px;
-    height: 40px;
+    bottom: calc(max(var(--fab-offset-y, 16px), env(safe-area-inset-bottom)) + var(--fab-size, 52px) + 12px);
+  }
+}
+
+/* ---------- Short landscape screens ---------- */
+@media (max-height: 420px) {
+  :root {
+    --stt-size: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .scroll-top-btn,
+  .scroll-top-btn svg {
+    transition: none;
   }
 }
